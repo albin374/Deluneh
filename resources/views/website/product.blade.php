@@ -349,8 +349,8 @@ body {
     width:300px;
     background:#fff;
     padding:20px 15px 40px 20px;
-    height: calc(100vh - 100px);
-    max-height: calc(100vh - 100px);
+    height: min(460px, calc(100vh - 180px)) !important;
+    max-height: min(460px, calc(100vh - 180px)) !important;
     overflow-y:auto !important;
     overflow-x:hidden !important;
     overscroll-behavior: contain !important;
@@ -358,7 +358,7 @@ body {
     -ms-scroll-chaining: none !important;
     border-right:1px solid #eee;
     position: sticky;
-    top: 97px;
+    top: 165px;
     scrollbar-width: thin !important;
     scrollbar-color: #c1c1c1 #f5f5f5 !important;
 }
@@ -442,6 +442,8 @@ body {
     flex-wrap:wrap;
     gap:10px;
     margin-top:10px;
+    margin-bottom:15px;
+    padding-bottom:5px;
 }
 
 .size-pill{
@@ -865,7 +867,7 @@ body {
                     <span></span>
                 </label>
             @endforeach
-            <hr style="margin:10px 0; border-top: 1px dashed #ccc;">
+            <hr style="margin:20px 0; border: none; border-top: 1px solid #eee;">
         @else
             @php
                 $availableGenders = [];
@@ -900,7 +902,6 @@ body {
                         <span></span>
                     </label>
                 @endforeach
-                <hr style="margin:10px 0; border-top: 1px dashed #ccc;">
             @endif
             @if(count($availableGenders) > 0)
                 <div class="filter-title mt-4">GENDER</div>
@@ -913,12 +914,11 @@ body {
                         <span></span>
                     </label>
                 @endforeach
-                <hr style="margin:10px 0; border-top: 1px dashed #ccc;">
             @endif
         @endif
     </div>
 
-    <hr style="margin:25px 10px 0px;">
+    <hr style="margin:20px 0; border: none; border-top: 1px solid #eee;">
 
     @if(count($clothingSizes) > 0)
         <div class="filter-title mt-4">CLOTHING SIZE</div>
@@ -938,7 +938,7 @@ body {
         </div>
     @endif
     
-    <hr style="margin:25px 10px 0px;">
+    <hr style="margin:20px 0; border: none; border-top: 1px solid #eee;">
 
     <div class="filter-title mt-4">PRICES</div>
    
@@ -1078,7 +1078,42 @@ body {
                           
 
             <div class="col-md-9">
-  
+                @php
+                    $activeSales = \App\Models\SiteNotification::with('category')
+                        ->currentlyActive()
+                        ->whereNotNull('discount_percentage')
+                        ->where('discount_percentage', '>', 0)
+                        ->get();
+                    $salesByCategoryId = $activeSales->whereNotNull('category_id')->keyBy('category_id');
+                    $globalSale = $activeSales->whereNull('category_id')->first();
+
+                    $bannerSale = $globalSale;
+                    if (isset($currentCategory) && $currentCategory) {
+                        $checkCat = $currentCategory;
+                        while ($checkCat) {
+                            if ($salesByCategoryId->has($checkCat->id)) {
+                                $bannerSale = $salesByCategoryId->get($checkCat->id);
+                                break;
+                            }
+                            $checkCat = $checkCat->parent;
+                        }
+                    } elseif ($activeSales->isNotEmpty()) {
+                        $bannerSale = $activeSales->first();
+                    }
+                @endphp
+
+                @if($bannerSale)
+                    <div class="alert d-flex flex-wrap justify-content-between align-items-center mb-3 py-2 px-3 rounded-0" style="background-color: #fdf2f2; border: 1px solid #f5c6cb; border-left: 4px solid #e02b2b; color: #333;">
+                        <div style="font-size: 13.5px;">
+                            <span class="badge me-2" style="background-color: #e02b2b; color: #fff; font-weight: 700;">{{ $bannerSale->discount_percentage }}% OFF</span>
+                            <strong>{{ $bannerSale->category ? $bannerSale->category->name . ' Sale' : 'Storewide Sale' }}:</strong>
+                            {{ \Illuminate\Support\Str::limit(str_replace("\n", ' ', $bannerSale->text), 110) }}
+                        </div>
+                        @if($bannerSale->ends_at)
+                            <small class="text-muted fw-semibold" style="font-size: 12px;">Ends {{ $bannerSale->ends_at->format('M d, Y') }}</small>
+                        @endif
+                    </div>
+                @endif
 
                 <div class="product_shwings">
 
@@ -1090,16 +1125,28 @@ body {
                                       $topCategoryName = '';
                                       if ($product->category) {
                                           $cat = $product->category;
-                                          while($cat->parent) {
+                                          while($cat) {
+                                              if (!$cat->parent) {
+                                                  $topCategoryName = trim(strtolower($cat->name));
+                                                  if ($topCategoryName == 'woman') $topCategoryName = 'women';
+                                              }
                                               $cat = $cat->parent;
                                           }
-                                          $topCategoryName = trim(strtolower($cat->name));
-                                          if ($topCategoryName == 'woman') $topCategoryName = 'women';
                                       }
+                                      $salePricing = $product->getSaleDisplayPricing();
+                                      $displayPrice = round($salePricing['price']);
+                                      $displayOldPrice = $salePricing['old_price'] ? round($salePricing['old_price']) : null;
+                                      $displayPct = $salePricing['discount_pct'];
+                                      $saleNotif = $salePricing['sale_notification'];
                                   @endphp
-                                  <div class="col-md-3 col-6 product" data-category="{{ $product->category ? $product->category->name : '' }}" data-gender="{{ $topCategoryName }}" data-price="{{ $product->price }}" data-sizes="{{ json_encode($product->sizes ?? []) }}">
+                                  <div class="col-md-3 col-6 product" data-category="{{ $product->category ? $product->category->name : '' }}" data-gender="{{ $topCategoryName }}" data-price="{{ $displayPrice }}" data-sizes="{{ json_encode($product->sizes ?? []) }}">
                                       <div class="product-card d-none d-lg-block mt-2">
-                                          <div class="card image-hover" style="border:none!important;">
+                                          <div class="card image-hover" style="border:none!important; position: relative;">
+                                              @if($saleNotif)
+                                                  <span style="position: absolute; top: 8px; left: 8px; z-index: 5; background: #e02b2b; color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: 0.4px; text-transform: uppercase; box-shadow: 0 2px 6px rgba(0,0,0,0.18);">
+                                                      {{ $displayPct }}% OFF SALE
+                                                  </span>
+                                              @endif
                                               <a href="{{ route(\App\Constants\RouteNames::SINGLE_PRODUCT_INDEX, ['slug' => $product->slug]) }}">
                                                   @php
                                                       $image1 = !empty($product->images) && isset($product->images[0]) ? asset('storage/' . $product->images[0]) : 'https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1712574694_1119733.jpg?w=300&dpr=1';
@@ -1122,11 +1169,12 @@ body {
                                                   <h5 class="text-left" style="font-size: 14px; text-transform: capitalize; padding-bottom: 4px; margin-bottom: 4px;">{{ $product->name }}</h5>
                                                   <span style="font-size: 11px;">{{ $product->category ? $product->category->name : 'Category' }}</span>
                                                   <p class="item-price" style="margin-top: 4px;">
-                                                      @if($product->discount_price)
-                                                          <span class="offer_price_number">₹{{ round($product->discount_price) }}</span>
-                                                          <span class="price_number" style="text-decoration: line-through; color: #999; margin-left: 5px;">₹{{ round($product->price) }}</span>
-                                                      @else
-                                                          <span class="offer_price_number">₹{{ round($product->price) }}</span>
+                                                      <span class="offer_price_number">₹{{ $displayPrice }}</span>
+                                                      @if($displayOldPrice)
+                                                          <span class="price_number" style="text-decoration: line-through; color: #999; margin-left: 5px;">₹{{ $displayOldPrice }}</span>
+                                                      @endif
+                                                      @if($displayPct)
+                                                          <span class="offer" style="color: #0f7c6b; font-size: 11px; font-weight: 700; margin-left: 4px;">{{ $displayPct }}% OFF</span>
                                                       @endif
                                                   </p>
                                               </div>
@@ -1135,7 +1183,12 @@ body {
 
                                       <!-- Mobile Card for Dynamic Product -->
                                       <div class="product-card d-block d-lg-none mt-2">
-                                          <div class="card image-hover">
+                                          <div class="card image-hover" style="position: relative;">
+                                              @if($saleNotif)
+                                                  <span style="position: absolute; top: 6px; left: 6px; z-index: 5; background: #e02b2b; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.3px; text-transform: uppercase; box-shadow: 0 2px 4px rgba(0,0,0,0.18);">
+                                                      {{ $displayPct }}% OFF SALE
+                                                  </span>
+                                              @endif
                                               <div class="swiper product-slide-swiper">
                                                   <div class="swiper-wrapper">
                                                       <div class="swiper-slide">
@@ -1156,11 +1209,12 @@ body {
                                                        <span style="font-size: 10px;">{{ $product->category ? $product->category->name : 'Category' }}</span>
                                                   </div>
                                                   <p class="item-price" style="margin-top: 4px;">
-                                                      @if($product->discount_price)
-                                                          <span class="offer_price_number">₹{{ round($product->discount_price) }}</span>
-                                                          <span class="price_number" style="text-decoration: line-through; color: #999; margin-left: 5px; font-size: 10px;">₹{{ round($product->price) }}</span>
-                                                      @else
-                                                          <span class="offer_price_number">₹{{ round($product->price) }}</span>
+                                                      <span class="offer_price_number">₹{{ $displayPrice }}</span>
+                                                      @if($displayOldPrice)
+                                                          <span class="price_number" style="text-decoration: line-through; color: #999; margin-left: 5px; font-size: 10px;">₹{{ $displayOldPrice }}</span>
+                                                      @endif
+                                                      @if($displayPct)
+                                                          <span class="offer" style="color: #0f7c6b; font-size: 10px; font-weight: 700; margin-left: 4px;">{{ $displayPct }}% OFF</span>
                                                       @endif
                                                   </p>
                                               </div>
@@ -1358,14 +1412,29 @@ document.addEventListener("DOMContentLoaded", function() {
         // Isolate sidebar scrolling: prevent mouse wheel over sidebar from scrolling the main page
         const sidebarEl = document.querySelector('.sidebar');
         if (sidebarEl) {
+            function updateSidebarStickyTop() {
+                const header = document.querySelector('.main-header');
+                const navPill = document.querySelector('.main-header .navigation ul:first-of-type');
+                if (header) {
+                    const headerBottom = header.getBoundingClientRect().bottom;
+                    const pillBottom = navPill ? navPill.getBoundingClientRect().bottom : 0;
+                    const offset = Math.round(Math.max(headerBottom, pillBottom) + 8);
+                    sidebarEl.style.top = offset + 'px';
+                    sidebarEl.style.setProperty('height', 'min(460px, calc(100vh - ' + (offset + 16) + 'px))', 'important');
+                    sidebarEl.style.setProperty('max-height', 'min(460px, calc(100vh - ' + (offset + 16) + 'px))', 'important');
+                }
+            }
+            updateSidebarStickyTop();
+            window.addEventListener('resize', updateSidebarStickyTop);
+
             sidebarEl.addEventListener('wheel', function (e) {
                 const delta = e.deltaY;
                 const contentHeight = sidebarEl.scrollHeight;
                 const visibleHeight = sidebarEl.clientHeight;
 
                 if (contentHeight > visibleHeight) {
-                    const atTop = sidebarEl.scrollTop <= 0;
-                    const atBottom = Math.ceil(sidebarEl.scrollTop + visibleHeight) >= contentHeight;
+                    const atTop = sidebarEl.scrollTop <= 1;
+                    const atBottom = (sidebarEl.scrollTop + visibleHeight) >= (contentHeight - 2);
 
                     if (delta < 0 && !atTop) {
                         sidebarEl.scrollTop += delta;

@@ -1460,7 +1460,7 @@
                                 <div class="profile-cart-icon profile-section-container">
                                     <a href="{{ route('notify') }}">
                                         <img src="/images/bell.svg" width="22" alt="">
-                                        @php $notifCount = \App\Models\SiteNotification::where('is_active', true)->count(); @endphp
+                                        @php $notifCount = \App\Models\SiteNotification::visibleNotifications()->count(); @endphp
                                         @if($notifCount > 0)
                                             <span class="badge-count" style="background-color: #e02b2b;">{{ $notifCount }}</span>
                                         @endif

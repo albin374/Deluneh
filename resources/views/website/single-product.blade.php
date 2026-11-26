@@ -192,10 +192,27 @@
                               </div>
                             </div>
                             <div class="prdct-detail-price">
+                                @php
+                                    $salePricing = $product->getSaleDisplayPricing();
+                                    $displayPrice = round($salePricing['price']);
+                                    $displayOldPrice = $salePricing['old_price'] ? round($salePricing['old_price']) : null;
+                                    $displayPct = $salePricing['discount_pct'];
+                                    $saleNotif = $salePricing['sale_notification'];
+                                @endphp
+                                @if($saleNotif)
+                                    <div class="mb-2">
+                                        <span style="display: inline-block; background: #e02b2b; color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 4px; letter-spacing: 0.4px; text-transform: uppercase;">
+                                            {{ $displayPct }}% OFF SALE · {{ $saleNotif->category ? $saleNotif->category->name : 'Storewide' }}
+                                        </span>
+                                    </div>
+                                @endif
                                 <div class="div-detail-price-row">
-                                    <span class="prd-offer-price">₹ {{ $product->discount_price ?? $product->price }}</span>
-                                    @if($product->discount_price && $product->discount_price < $product->price)
-                                        <span class="del_price_off" style="font-size:16px; margin-left:10px;"><del>₹{{ $product->price }}</del></span>
+                                    <span class="prd-offer-price">₹ {{ $displayPrice }}</span>
+                                    @if($displayOldPrice && $displayOldPrice > $displayPrice)
+                                        <span class="del_price_off" style="font-size:16px; margin-left:10px;"><del>₹{{ $displayOldPrice }}</del></span>
+                                    @endif
+                                    @if($displayPct)
+                                        <span style="color: #0f7c6b; font-size: 14px; font-weight: 700; margin-left: 8px;">{{ $displayPct }}% OFF</span>
                                     @endif
                                 </div>
                                 <div class="inclusive">Price incl. of all taxes
@@ -512,9 +529,18 @@
                                                         <span style="font-size: 11px;">{{ optional($related->category)->name ?? 'Product' }}</span>
                                                     
                                                 <p class="item-price">
-                                                    <span class="offer_price_number">₹{{ $related->discount_price ?? $related->price }}</span>
-                                                    @if($related->discount_price && $related->discount_price < $related->price)
-                                                        <span class="price_number">₹{{ $related->price }}</span>
+                                                    @php
+                                                        $relPricing = $related->getSaleDisplayPricing();
+                                                        $relPrice = round($relPricing['price']);
+                                                        $relOldPrice = $relPricing['old_price'] ? round($relPricing['old_price']) : null;
+                                                        $relPct = $relPricing['discount_pct'];
+                                                    @endphp
+                                                    <span class="offer_price_number">₹{{ $relPrice }}</span>
+                                                    @if($relOldPrice && $relOldPrice > $relPrice)
+                                                        <span class="price_number">₹{{ $relOldPrice }}</span>
+                                                    @endif
+                                                    @if($relPct)
+                                                        <span class="offer">{{ $relPct }}% OFF</span>
                                                     @endif
                                                 </p>
                                             </div>

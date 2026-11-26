@@ -483,11 +483,17 @@ header .container {
 
 .navigation {
   display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
   width: 100%;
   background: #fff;
   border-radius: 8px;
   /* Outer rounding */
   overflow: hidden;
+}
+
+.navigation.open-nav {
+  display: flex;
 }
 
 .navigation ul:first-of-type {
@@ -10042,8 +10048,8 @@ body:not(:has(:target)) #all {
     width: 300px;
     background: #fff;
     padding: 20px 15px 40px 20px;
-    height: calc(100vh - 100px);
-    max-height: calc(100vh - 100px);
+    height: min(460px, calc(100vh - 180px)) !important;
+    max-height: min(460px, calc(100vh - 180px)) !important;
     overflow-y: auto !important;
     overflow-x: hidden !important;
     overscroll-behavior: contain !important;
@@ -10051,7 +10057,7 @@ body:not(:has(:target)) #all {
     -ms-scroll-chaining: none !important;
     border-right: 1px solid #eee;
     position: sticky;
-    top: 97px;
+    top: 165px;
     scrollbar-width: thin !important;
     scrollbar-color: #c1c1c1 #f5f5f5 !important;
 }

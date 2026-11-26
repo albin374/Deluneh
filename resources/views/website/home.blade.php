@@ -282,7 +282,19 @@
                                 @foreach($section->products as $product)
                                     <div class="swiper-slide">
                                     <div class="product-card d-lg-none d-block">
-                                        <div class="card image-hover">
+                                        @php
+                                            $salePricing = $product->getSaleDisplayPricing();
+                                            $displayPrice = round($salePricing['price']);
+                                            $displayOldPrice = $salePricing['old_price'] ? round($salePricing['old_price']) : null;
+                                            $displayPct = $salePricing['discount_pct'];
+                                            $saleNotif = $salePricing['sale_notification'];
+                                        @endphp
+                                        <div class="card image-hover" style="position: relative;">
+                                            @if($saleNotif)
+                                                <span style="position: absolute; top: 8px; left: 8px; z-index: 5; background: #e02b2b; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.3px; text-transform: uppercase; box-shadow: 0 2px 4px rgba(0,0,0,0.18);">
+                                                    {{ $displayPct }}% OFF SALE
+                                                </span>
+                                            @endif
                                             <a href="{{ route(\App\Constants\RouteNames::SINGLE_PRODUCT_INDEX, ['slug' => $product->slug]) }}">
                                                 <div class="d-flex product-badge">
                                                     <div class="d-flex align-items-center badge-background">
@@ -324,26 +336,31 @@
                                                      <span style="font-size: 11px;">{{ $product->category ? $product->category->name : 'Uncategorized' }}</span>
                                                 </div>
                                                 <p class="item-price">
-                                                    <span class="offer_price_number">₹{{ $product->discount_price ?? $product->price }}</span>
-                                                    @if($product->discount_price && $product->discount_price < $product->price)
-                                                        <span class="price_number">₹{{ $product->price }}</span>
-                                                        @php
-                                                            $discount = round((($product->price - $product->discount_price) / $product->price) * 100);
-                                                        @endphp
-                                                        <span class="offer">{{ $discount }}% OFF</span>
-                                                    @elseif($product->old_price)
-                                                        <span class="price_number">₹{{ $product->old_price }}</span>
-                                                        @php
-                                                            $discount = round((($product->old_price - $product->price) / $product->old_price) * 100);
-                                                        @endphp
-                                                        <span class="offer">{{ $discount }}% OFF</span>
+                                                    <span class="offer_price_number">₹{{ $displayPrice }}</span>
+                                                    @if($displayOldPrice)
+                                                        <span class="price_number">₹{{ $displayOldPrice }}</span>
+                                                    @endif
+                                                    @if($displayPct)
+                                                        <span class="offer">{{ $displayPct }}% OFF</span>
                                                     @endif
                                                 </p>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="product-card d-lg-block d-none">
-                                        <div class="card image-hover">
+                                        @php
+                                            $salePricing = $product->getSaleDisplayPricing();
+                                            $displayPrice = round($salePricing['price']);
+                                            $displayOldPrice = $salePricing['old_price'] ? round($salePricing['old_price']) : null;
+                                            $displayPct = $salePricing['discount_pct'];
+                                            $saleNotif = $salePricing['sale_notification'];
+                                        @endphp
+                                        <div class="card image-hover" style="position: relative;">
+                                            @if($saleNotif)
+                                                <span style="position: absolute; top: 8px; left: 8px; z-index: 5; background: #e02b2b; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 4px; letter-spacing: 0.3px; text-transform: uppercase; box-shadow: 0 2px 4px rgba(0,0,0,0.18);">
+                                                    {{ $displayPct }}% OFF SALE
+                                                </span>
+                                            @endif
                                             <a href="{{ route(\App\Constants\RouteNames::SINGLE_PRODUCT_INDEX, ['slug' => $product->slug]) }}">
                                                 @if($product->images && count($product->images) > 0)
                                                     <img src="{{ asset('storage/' . $product->images[0]) }}" class="card-img-top first-img" alt="{{ $product->name }}">
@@ -373,19 +390,12 @@
                                                     </div>
                                                 </div>
                                                 <p class="item-price">
-                                                    <span class="offer_price_number">₹{{ $product->discount_price ?? $product->price }}</span>
-                                                    @if($product->discount_price && $product->discount_price < $product->price)
-                                                        <span class="price_number">₹{{ $product->price }}</span>
-                                                        @php
-                                                            $discount = round((($product->price - $product->discount_price) / $product->price) * 100);
-                                                        @endphp
-                                                        <span class="offer">{{ $discount }}% OFF</span>
-                                                    @elseif($product->old_price)
-                                                        <span class="price_number">₹{{ $product->old_price }}</span>
-                                                        @php
-                                                            $discount = round((($product->old_price - $product->price) / $product->old_price) * 100);
-                                                        @endphp
-                                                        <span class="offer">{{ $discount }}% OFF</span>
+                                                    <span class="offer_price_number">₹{{ $displayPrice }}</span>
+                                                    @if($displayOldPrice)
+                                                        <span class="price_number">₹{{ $displayOldPrice }}</span>
+                                                    @endif
+                                                    @if($displayPct)
+                                                        <span class="offer">{{ $displayPct }}% OFF</span>
                                                     @endif
                                                 </p>
                                             </div>
@@ -464,6 +474,7 @@
                             576: { slidesPerView: 3, spaceBetween: 15 },
                             768: { slidesPerView: 4, spaceBetween: 20 },
                         ";
+                        $isCommunityVoice = ($section->id == 33 || stripos($section->name, 'community voice') !== false || stripos($section->identifier, 'community') !== false);
                         $isGrid2Section = ($section->layout_style == 'grid_2' || $section->id == 31);
 
                         if ($isGrid2Section) {
@@ -472,6 +483,14 @@
                                 320: { slidesPerView: 1, spaceBetween: 10 },
                                 576: { slidesPerView: 2, spaceBetween: 15 },
                                 768: { slidesPerView: 2, spaceBetween: 20 },
+                            ";
+                        } elseif ($isCommunityVoice) {
+                            $slidesPerView = 5;
+                            $breakpoints = "
+                                320: { slidesPerView: 2, spaceBetween: 10 },
+                                576: { slidesPerView: 3, spaceBetween: 15 },
+                                768: { slidesPerView: 4, spaceBetween: 15 },
+                                1024: { slidesPerView: 5, spaceBetween: 20 },
                             ";
                         } elseif ($section->layout_style == 'grid_5') {
                             $slidesPerView = 5;
@@ -499,12 +518,12 @@
                             }
                         }
                     @endphp
-                    <div class="swiper image-carousel-{{ $section->id }} {{ $isGrid2Section ? 'compact-grid2-carousel' : '' }}" @if($isGrid2Section) style="max-width: 960px; margin: 0 auto;" @endif>
+                    <div class="swiper image-carousel-{{ $section->id }} {{ $isGrid2Section ? 'compact-grid2-carousel' : '' }} {{ $isCommunityVoice ? 'compact-community-carousel' : '' }}" @if($isGrid2Section) style="max-width: 960px; margin: 0 auto;" @elseif($isCommunityVoice) style="max-width: 1180px; margin: 0 auto;" @endif>
                         <div class="swiper-wrapper pb-8">
                             @foreach($carouselItems as $item)
-                            <div class="swiper-slide" @if($isGrid2Section) style="max-height: 260px;" @endif>
-                                <a href="#" class="block w-full overflow-hidden rounded-lg position-relative" @if($isGrid2Section) style="max-height: 260px;" @endif>
-                                    <img src="{{ asset('storage/' . $item['image']) }}" alt="{{ $section->name }}" class="w-full rounded-lg transition-transform duration-300 ease-in-out hover:scale-110" style="@if($isGrid2Section) max-height: 260px; width: 100%; object-fit: cover; @else {{ $section->zoom_out_image ? 'object-fit: contain;' : 'aspect-ratio: ' . ($section->layout_style == 'grid_2' ? '16/9' : '3/4') . '; object-fit: cover;' }} @endif">
+                            <div class="swiper-slide" @if($isGrid2Section) style="max-height: 260px;" @elseif($isCommunityVoice) style="max-height: 230px;" @endif>
+                                <a href="#" class="block w-full overflow-hidden rounded-lg position-relative" @if($isGrid2Section) style="max-height: 260px;" @elseif($isCommunityVoice) style="max-height: 230px;" @endif>
+                                    <img src="{{ asset('storage/' . $item['image']) }}" alt="{{ $section->name }}" class="w-full rounded-lg transition-transform duration-300 ease-in-out hover:scale-110" style="@if($isGrid2Section) max-height: 260px; width: 100%; object-fit: cover; @elseif($isCommunityVoice) max-height: 230px; width: 100%; object-fit: contain; @else {{ $section->zoom_out_image ? 'object-fit: contain;' : 'aspect-ratio: ' . ($section->layout_style == 'grid_2' ? '16/9' : '3/4') . '; object-fit: cover;' }} @endif">
                                     @if(!empty($item['title']) || !empty($item['subtitle']))
                                     <div class="category-content" style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 15px;">
                                         <div class="category-name fw-700 text-center">
@@ -1500,6 +1519,59 @@
                     minsEl.innerHTML = minutes;
                     secsEl.innerHTML = seconds;
                 }, 1000);
+            });
+
+            document.addEventListener('click', function(e) {
+                const icon = e.target.closest('.wishlist-icon[data-product-id]');
+                if (!icon) return;
+
+                e.preventDefault();
+                e.stopPropagation();
+
+                const productId = icon.getAttribute('data-product-id');
+                if (!productId) return;
+
+                fetch('{{ route("wishlist.add") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        product_id: productId
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        const matchingIcons = document.querySelectorAll('.wishlist-icon[data-product-id="' + productId + '"]');
+                        matchingIcons.forEach(el => {
+                            const svg = el.querySelector('svg');
+                            const path = svg ? svg.querySelector('path') : null;
+                            if (svg && path) {
+                                if (data.action === 'added') {
+                                    svg.setAttribute('fill', '#e02b2b');
+                                    path.setAttribute('stroke', '#e02b2b');
+                                } else {
+                                    svg.setAttribute('fill', 'none');
+                                    path.setAttribute('stroke', '#000');
+                                }
+                            }
+                        });
+
+                        const wishlistBadges = document.querySelectorAll('a[href="/wishlist"] .badge-count, .wishlist-section-container .badge-count, .mobile-bottom-nav a[href="/wishlist"] .badge-count');
+                        wishlistBadges.forEach(badge => {
+                            if (data.wishlist_count > 0) {
+                                badge.textContent = data.wishlist_count;
+                                badge.style.display = 'inline-block';
+                            } else {
+                                badge.textContent = '0';
+                                badge.style.display = 'none';
+                            }
+                        });
+                    }
+                })
+                .catch(error => console.error('Error:', error));
             });
         });
     </script>

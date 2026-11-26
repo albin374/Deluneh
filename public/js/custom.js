@@ -1150,10 +1150,6 @@ $(document).ready(function () {
 });
 
 $(document).ready(function () {
-  $('.header-nav-middle ul li').click(function () {
-    $('.navigation').toggleClass('open-nav');
-
-  });
   $('.filter_btn').click(function () {
     $('.mobile-filter-slide').addClass('slide');
     $('.overlay_bg').addClass('overlay_bg_slide');

@@ -79,8 +79,8 @@ Route::get('/blog/{id}', function($id) {
     return view('website.single-blog', compact('blog'));
 })->name('blog.show');
 
-Route::get('/contact-us', [HomeController::class, 'contact'])->name('contact')->middleware('auth');
-Route::post('/contact-us', [HomeController::class, 'submitContact'])->name('contact.submit')->middleware('auth');
+Route::get('/contact-us', [HomeController::class, 'contact'])->name('contact');
+Route::post('/contact-us', [HomeController::class, 'submitContact'])->name('contact.submit');
 Route::get('/faq', [HomeController::class, 'faq'])->name('faq');
 
 Route::get('/gift-vouchers', function() {

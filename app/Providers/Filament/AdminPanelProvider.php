@@ -32,7 +32,6 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => Color::Red,
             ])
-            ->font('Poppins')
             ->sidebarCollapsibleOnDesktop()
             ->assets([
                 \Filament\Support\Assets\Css::make('custom-admin-style', public_path('css/custom-admin.css')),

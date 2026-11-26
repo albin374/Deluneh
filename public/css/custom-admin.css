@@ -1,17 +1,16 @@
 /* Custom Admin Styling for Filament */
-@import url('https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap');
 
 .logo-font {
     font-size: 38px !important;
     font-weight: 800 !important;
-    font-family: 'Tangerine', cursive !important;
+    font-family: 'Tangerine', 'Brush Script MT', cursive !important;
     font-style: normal;
     color: #dc2626; /* Use red for logo in admin */
 }
 
-/* Modern Font Settings (in case Poppins isn't fully applied everywhere) */
+/* Modern Font Settings */
 body {
-    font-family: 'Poppins', sans-serif !important;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Poppins', sans-serif !important;
 }
 
 /* Sidebar Customizations */

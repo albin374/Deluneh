@@ -282,8 +282,8 @@ body {
     width:300px;
     background:#fff;
     padding:20px 15px 40px 20px;
-    height: calc(100vh - 100px);
-    max-height: calc(100vh - 100px);
+    height: min(460px, calc(100vh - 180px)) !important;
+    max-height: min(460px, calc(100vh - 180px)) !important;
     overflow-y:auto !important;
     overflow-x:hidden !important;
     overscroll-behavior: contain !important;
@@ -291,7 +291,7 @@ body {
     -ms-scroll-chaining: none !important;
     border-right:1px solid #eee;
     position: sticky;
-    top: 97px;
+    top: 165px;
     scrollbar-width: thin !important;
     scrollbar-color: #c1c1c1 #f5f5f5 !important;
 }
@@ -1259,14 +1259,29 @@ document.querySelectorAll("#chipBarWrapper .chip").forEach(chip => {
 // Isolate sidebar scrolling: prevent mouse wheel over sidebar from scrolling the main page
 const sidebarEl1 = document.querySelector('.sidebar');
 if (sidebarEl1) {
+  function updateSidebarStickyTop1() {
+    const header = document.querySelector('.main-header');
+    const navPill = document.querySelector('.main-header .navigation ul:first-of-type');
+    if (header) {
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const pillBottom = navPill ? navPill.getBoundingClientRect().bottom : 0;
+      const offset = Math.round(Math.max(headerBottom, pillBottom) + 8);
+      sidebarEl1.style.top = offset + 'px';
+      sidebarEl1.style.setProperty('height', 'min(460px, calc(100vh - ' + (offset + 16) + 'px))', 'important');
+      sidebarEl1.style.setProperty('max-height', 'min(460px, calc(100vh - ' + (offset + 16) + 'px))', 'important');
+    }
+  }
+  updateSidebarStickyTop1();
+  window.addEventListener('resize', updateSidebarStickyTop1);
+
   sidebarEl1.addEventListener('wheel', function (e) {
     const delta = e.deltaY;
     const contentHeight = sidebarEl1.scrollHeight;
     const visibleHeight = sidebarEl1.clientHeight;
 
     if (contentHeight > visibleHeight) {
-      const atTop = sidebarEl1.scrollTop <= 0;
-      const atBottom = Math.ceil(sidebarEl1.scrollTop + visibleHeight) >= contentHeight;
+      const atTop = sidebarEl1.scrollTop <= 1;
+      const atBottom = (sidebarEl1.scrollTop + visibleHeight) >= (contentHeight - 2);
 
       if (delta < 0 && !atTop) {
         sidebarEl1.scrollTop += delta;

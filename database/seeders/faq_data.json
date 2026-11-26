@@ -1,0 +1,278 @@
+[
+  {
+    "name": "ORDERS & PAYMENT",
+    "is_highlighted": false,
+    "items": [
+      {
+        "question": "What do I do in cases of failed delivery?",
+        "answer": "<p>Incases of delivery attempt failed by courier partners, you will receive communications for next steps basis which we&#39;ll reattempt the delivery</p>"
+      },
+      {
+        "question": "Why was my account blocked or restricted?",
+        "answer": "<ul>\n\n\t<li>Your account may be restricted from placing orders if the returns (including refusing deliveries) exceed the threshold. The system automatically identifies such cases and applies restrictions based on our returns and order policy.</li>\n\n\t<li>These measures help us maintain a fair and reliable shopping experience for all customers</li>\n\n</ul>"
+      },
+      {
+        "question": "Hyperlocal Orders",
+        "answer": "<ul>\n\n\t<li>Hyperlocal orders can only be placed online and cannot be collected directly from stores.</li>\n\n\t<li>Hyperlocal orders are processed for same-day delivery when placed before 5:00 PM. Orders placed after 5:00 PM are delivered on the next day.</li>\n\n\t<li>Hyperlocal orders cannot be cancelled once placed.</li>\n\n\t<li>The regular return and exchange policy applies to Hyperlocal orders.</li>\n\n\t<li>Returns and exchanges for Hyperlocal orders will be processed within the regular return/exchange timelines, and not the Hyperlocal delivery timeline.</li>\n\n\t<li>The Hyperlocal delivery fee is non-refundable in case of a return or exchange.</li>\n\n</ul>"
+      },
+      {
+        "question": "How do I use my TSS Money?",
+        "answer": "<ul>\n\n\t<li>You can check how much TSS Money you have in your account once you login. Select My Account and click on &lsquo;TSS Money&rsquo; from the list. You will be able to see Available Balance, Total Purchases and Usage History.</li>\n\n\t<li>To use available balance, once you have added your products to cart and clicked on the cart icon to go to the checkout page, you will see your order details.</li>\n\n\t<li>Below that will be an option to apply codes for discounts. Tick the &#39;Use TSS Money&#39; box. Once you&rsquo;re done, proceed to checkout, confirm your shipping address, and select the desired payment method to confirm your order by clicking &lsquo;Place Order&rsquo;.</li>\n\n\t<li>There is no minimum or maximum usage limit on TSS Money.</li>\n\n\t<li>TSS Money can be clubbed with gift vouchers and discount codes.</li>\n\n\t<li>TSS Money is applicable on products on offer/sale.</li>\n\n</ul>"
+      },
+      {
+        "question": "Can I place an order on Cash On Delivery?",
+        "answer": "<p>Yes, you can place an order using Cash On Delivery. Maximum COD amount allowed is 4k.</p>"
+      },
+      {
+        "question": "Do I have to have an account to place an order at The Souled Store?",
+        "answer": "<p>Yes, you need to sign up on our website/app to place an orders.</p>"
+      },
+      {
+        "question": "Can I ship the products to an address that is different from my billing address?",
+        "answer": "<p>Yes, you can do that. Please check the address while placing an order.</p>"
+      },
+      {
+        "question": "Can I order a product that is Out of Stock?",
+        "answer": "<p>No, that won&#39;t be possible. However, you can add your email address in the &quot;Notify me&quot; section. As soon as the product is back in stock you will receive the communication.</p>"
+      },
+      {
+        "question": "Can I leave items in my shopping bag for future purchase?",
+        "answer": "<p>Yes, you can put them in your wishlist for future purchases.</p>"
+      },
+      {
+        "question": "Can I buy multiple products in a single order?",
+        "answer": "<p>Yes, you can buy multiple products in a single order.</p>"
+      },
+      {
+        "question": "Why is my order not showing?",
+        "answer": "<p>This could be because of a technical error. Please share this with us over email - <a href=\"mailto:connect@thesouledstore.com\">connect@thesouledstore.com</a>.</p>"
+      },
+      {
+        "question": "How do I use my TSS Points?",
+        "answer": "<ul>\n\n\t<li>You can check how many TSS Points you have in your account once you login. Select My Account and click on &lsquo;TSS Points&rsquo; from the list. You will be able to see Current Active Points, Total Purchases, Usage History and Expired Points.</li>\n\n\t<li>To use TSS Points once you have added your products to cart and clicked on the cart icon to go to the checkout page, you will see your order details.</li>\n\n\t<li>Below that will be an option to apply codes for discounts. Tick the &#39;Use TSS Points&#39; box. Once you&rsquo;re done, proceed to checkout, confirm your shipping address, and select the desired payment method to confirm your order by clicking &lsquo;Place Order&rsquo;.</li>\n\n\t<li>A Maximum 10% of cart value can be paid using TSS Points.</li>\n\n\t<li>TSS Points cannot be clubbed with a discount code/offer.</li>\n\n\t<li>Any TSS points used would not be reinstated in case you return a product/order.</li>\n\n\t<li>TSS Points are not applicable on products on offer/sale.</li>\n\n\t<li>TSS Points are subject to expiry. To check the expiry date, visit your account details. Once expired, the points will lapse automatically and cannot be credited back.</li>\n\n</ul>"
+      },
+      {
+        "question": "How to place an order?",
+        "answer": "<p>To place your order, follow these steps :</p>\n\n\n\n<ul>\n\n\t<li>Browse through our wide range of products until you find something you like. After you&rsquo;ve chosen what you want, select the relevant size, if applicable. You can check out our size chart for reference.</li>\n\n\t<li>Once you&rsquo;re done, click the &lsquo;Add To Cart&rsquo; button.</li>\n\n\t<li>After you have added all the products, click on the cart icon on the top right. You can either choose to continue shopping or confirm the order and click &lsquo;Checkout&rsquo;.</li>\n\n\t<li>From there, you can either login to your existing The Souled Store account or simply continue as a &#39;New User&#39; and create one.</li>\n\n\t<li>Once you&rsquo;re done, proceed to checkout, confirm your shipping address, and select the desired payment method to confirm your order by clicking &lsquo;Place Order&rsquo;.</li>\n\n</ul>"
+      },
+      {
+        "question": "How do I know if my order was placed successfully?",
+        "answer": "<ul>\n\n\t<li>Once you successfully place your order, you will receive a confirmation email &amp; SMS/Whatsapp with details of your order and your order ID.</li>\n\n\t<li>You&rsquo;ll receive another email &amp; SMS/ Whatsapp once your order is shipped out. All you have to do then is, sit back, relax, and wait for your awesome product(s) to arrive!</li>\n\n</ul>"
+      },
+      {
+        "question": "How do I check the status of my order?",
+        "answer": "<ul>\n\n\t<li>To find out when your order is arriving, you need to first log in to your account. Click on the Menu bar on your left hand side of the screen.</li>\n\n\t<li>Click on My Orders to see the status of your current order (as well as your order history). You can also simply click on the product from the Order ID to check your order status.</li>\n\n\t<li>After your order has been successfully placed, you will immediately receive a confirmation and order details via email, Whatsapp, and SMS. Once your products have been shipped, you will be notified again via email, SMS, and Whatsapp.</li>\n\n\t<li>In case there is any unusual event or complication that leads to a delay in shipping your order, you will immediately receive an update from our end with reasons and the revised shipping and delivery timelines.</li>\n\n\t<li>If there are any other issues/ delays that come up, or you need the order to be delivered urgently, write to us at&nbsp;<a href=\"mailto:connect@thesouledstore.com\">connect@thesouledstore.com</a>, we will see what we can do to help.</li>\n\n</ul>"
+      },
+      {
+        "question": "Is there any additional charge for Cash On Delivery (COD) orders?",
+        "answer": "<p>We have a COD charge of Rs. 29/-. This is subject to change.</p>"
+      },
+      {
+        "question": "Why can&rsquo;t I see the Cash On Delivery (COD) option?",
+        "answer": "<ul>\n\n\t<li>If the Cash On Delivery (COD) option is not showing, it&rsquo;s because this facility is unavailable for your postal code. You can either pay by Debit Card, Credit Card, or Net Banking, or you can get the products delivered to an alternate address (where COD is available).</li>\n\n\t<li>Your account may be restricted from placing orders on COD (Cash on Delivery) if the returns (including refusing deliveries) exceeds the threshold. The system automatically identifies such cases and applies restrictions based on our returns and order policy.These measures help us maintain a fair and reliable shopping experience for all customers.</li>\n\n\t<li>You can continue to explore other available payment options when placing an order</li>\n\n</ul>"
+      },
+      {
+        "question": "I wish to add few more products in my order. Will it be possible?",
+        "answer": "<p>&nbsp;</p>\n\n\n\n<p>Once you have confirmed the order and we have accepted it, you cannot add any more products to your order. You will have to place a fresh order for the other products.</p>"
+      },
+      {
+        "question": "How can I get my order delivered faster?",
+        "answer": "<ul>\n\n\t<li>\n\n\t<p>We currently offer expedited delivery for a&nbsp;few&nbsp;select pin codes and products&nbsp;either through&nbsp;<strong>Same Day Delivery</strong>&nbsp;or&nbsp;<strong>Next Day Delivery</strong><strong>&nbsp;at a nominal cost of&nbsp;</strong><strong>₹29</strong>. You can check&nbsp;the&nbsp;eligibility at checkout&nbsp;page.</p>\n\n\n\n\t<p>&nbsp;</p>\n\n\t</li>\n\n</ul>"
+      },
+      {
+        "question": "How do I cancel the order I have placed?&nbsp;",
+        "answer": "<ul>\n\n\t<li>Tap on the &ldquo;My Orders&rdquo; section under the main menu of your App/Website and then select the order you want to cancel. The &#39;Cancel&#39; option will only be available till the order is processed.&nbsp;If you are facing an issue, please email us at&nbsp;<a href=\"mailto:connect@thesouledstore.com\">connect@thesouledstore.com</a>&nbsp;and we will sort it for you.</li>\n\n</ul>"
+      },
+      {
+        "question": "What should I do if my payment fails?",
+        "answer": "<p>In case there is a failure in payment, please retry and keep the following things in mind:</p>\n\n\n\n<ul>\n\n\t<li>Please confirm if the information you&rsquo;ve provided is correct i.e. account details, billing address, and password (for Net Banking); and that your internet connection wasn&rsquo;t disrupted during the process.</li>\n\n\t<li>If your account has been debited even after a payment failure, it is normally rolled back to your bank account within 10 business days. For any further clarification, you can email us at&nbsp;<a href=\"mailto:connect@thesouledstore.com\">connect@thesouledstore.com</a>.</li>\n\n</ul>"
+      }
+    ]
+  },
+  {
+    "name": "SHIPPING & TRACKING",
+    "is_highlighted": false,
+    "items": [
+      {
+        "question": "Can I modify the shipping address of my order before it has been shipped?",
+        "answer": "<p>Sorry, that is not possible at the moment as the system would have already passed the mobile number and address to our warehouse to pack and ship your product. That said, we never say never! You can always cancel the order before it has been packed and can place a new order. Don&#39;t worry, there are no cancellation charges.</p>"
+      },
+      {
+        "question": "How long will it take for my order to be delivered?",
+        "answer": "<ul>\n\n\t<li>Orders in India, once shipped, are typically delivered in 1-4 business days in metros, and 4-7 business days for the rest of India. Delivery time may vary depending upon the shipping address and other factors (public holidays, extreme weather conditions, etc.).</li>\n\n</ul>"
+      },
+      {
+        "question": "When will my products on pre-order be shipped?",
+        "answer": "<p>We ship pre-order products on the date given in the product description, as far as possible. However, there may be a slight delay in shipping in case of an unforeseen surge in demand or any similar issue. Rest assured, our customer experience team will keep you updated on the status of your order.</p>"
+      },
+      {
+        "question": "Are there any additional shipping charges?",
+        "answer": "<p>Members enjoy free shipping on all orders, for Non- Members a&nbsp;shipping charge of ₹50 is payable on orders below ₹499.</p>"
+      },
+      {
+        "question": "How do I track my order?",
+        "answer": "<p>You can track your order once it has been dispatched from our warehouse. An email, SMS, and Whatsapp notification will be sent with a link. You can also track it from your account on the website by Selecting &lsquo;Orders&rsquo; from the top right corner and then clicking on &#39;Track Order&#39; for the respective Order ID.</p>"
+      },
+      {
+        "question": "What if my order is undelivered?",
+        "answer": "<p>For prepaid orders, if our courier partners are unable to deliver the product and they send it back to us, we will initiate a refund as TSS Money to your The Souled Store account which will reflect within 24-48 hours of initiation.</p>"
+      },
+      {
+        "question": "Does TSS have any physical stores?",
+        "answer": "<p>Yes, we are present offline as well, check the stores available around you- <a href=\"https://www.thesouledstore.com/stores-near-me\">https://www.thesouledstore.com/stores-near-me</a></p>"
+      },
+      {
+        "question": "How can I track my Return Status?",
+        "answer": "<p>You, can go to &quot;My Orders&quot; page and check the status of your return on the product you wish to.</p>"
+      },
+      {
+        "question": "Are there any cancellation charges?",
+        "answer": "<p>No, there won&#39;t be any cancelation charges.</p>"
+      },
+      {
+        "question": "What is the estimated delivery time?",
+        "answer": "<p>Orders in India, once shipped, are typically delivered in 1-4 business days in metros, and 4-7 business days for the rest of India. Delivery time may vary depending upon the shipping address and other factors (public holidays, extreme weather conditions, etc.)</p>"
+      },
+      {
+        "question": "What if my order shows delivered but I&#39;ve not received it?",
+        "answer": "<p>If your package shows as delivered but you haven&rsquo;t received it yet, don&rsquo;t worry &mdash; we&rsquo;re here to help! Just reach out to us at <strong>connect@thesouledstore.com</strong> or call us on <strong>022-68493328</strong>, and our team will look into it right away.</p>\n\n\n\n<p><br />\n\n<strong>A quick note:</strong></p>\n\n\n\n<ul>\n\n\t<li>To make sure we can assist you effectively, please report any such issue <strong>within 3 days of the delivery date</strong></li>\n\n\t<li>After this window, we may not be able to raise a dispute with the courier on your behalf.</li>\n\n</ul>"
+      }
+    ]
+  },
+  {
+    "name": "RETURNS, EXCHANGE & REFUND",
+    "is_highlighted": false,
+    "items": [
+      {
+        "question": "What are the terms of the exchange policy?",
+        "answer": "<ul>\n\n\t<li>You can apply for an exchange for your order within 30 days after an order has been delivered. We have a reverse pick-up facility for most pin codes.</li>\n\n\t<li>Exchanges can only be done for the same products in a different size. It cannot be exchanged for another design in the same product category or against any other product across our website/app.</li>\n\n\t<li>If you wish to exchange products from a combo pack, the whole pack will have to be sent back to us. Partial returns aren&rsquo;t accepted. If there is a manufacturing issue, or if you have any other queries regarding this, you can email us at &nbsp;<a href=\"mailto:connect@thesouledstore.com\">connect@thesouledstore.com</a>.</li>\n\n\t<li>Gift wrapping charges are non-refundable and we will not be able to gift wrap any exchanges requested.</li>\n\n\t<li>To maintain strict hygiene standards of our products, we do not accept exchanges on several product categories, including but not limited to masks, boxers, shorts, sweat-activated t-shirts, and socks. The Souled Store may, at its discretion and without prior notice, change the products or categories to which this policy would apply.</li>\n\n</ul>"
+      },
+      {
+        "question": "How do I create a exchange request?",
+        "answer": "<p>To exchange your order, you will need to log in to your account and follow the steps:</p>\n\n\n\n<ul>\n\n\t<li>Go to &#39;Orders&#39;</li>\n\n\t<li>Click on the exchange button next to the product you want to send us back. Select the reason for exchange from the dropdown and select the replacement size you wish to receive in exchange. Stock will be subject to availability.</li>\n\n\t<li>Select the mode of return as Reverse Pickup and drop or Self Ship.</li>\n\n\t<li>In case your pin-code is unserviceable for a reverse pick-up, you will be prompted to change the address and pin-code or to select the Self Ship option.</li>\n\n\t<li>Click on the acknowledgment box and submit your exchange request.</li>\n\n\t<li>Your replacement order will be shipped once the original order is successfully collected, and the tracking details will be shared with you accordingly.</li>\n\n\t<li>In case your pin-code is non-serviceable for the reverse pick-up facility, we request you to self-ship the product to us. We will credit 100 TSS Money to your account in place of the shipping costs and once the original order is received, the replacement will be shipped out for you.</li>\n\n</ul>"
+      },
+      {
+        "question": "I have created a exchange request. When will the product be picked up?",
+        "answer": "<ul>\n\n\t<li>Once we receive this request, someone from the courier partner&#39;s team will arrive at the address for a pickup within 2 business days. Please ensure the product(s) and the tags are intact on the product(s) for it to be accepted by the courier company.</li>\n\n</ul>"
+      },
+      {
+        "question": "When will I get my exchanged product delivered?",
+        "answer": "<ul>\n\n\t<li>Your exchange product will be shipped from our warehouse after the returned product has been picked from your end. Orders in India, once shipped, are typically delivered in 1-4 business days in metros, and 4-7 business days for the rest of India. Delivery time may vary depending upon the shipping address and other factors (public holidays, extreme weather conditions, etc.).</li>\n\n</ul>"
+      },
+      {
+        "question": "What are the terms of the Return Policy?",
+        "answer": "<ul>\n\n\t<li>You can return their order within 30 days after an order has been delivered. We have a reverse pick-up facility for most pin codes. For pin codes that are non-serviceable by our courier partners against the reverse pick-up policy, you will have to self-ship the product(s).</li>\n\n\t<li>\n\n\t<p>You can also return or exchange products at any of our nearest stores. You can visit this link to check the stores available near your location.&nbsp;https://www.thesouledstore.com/stores-near-me</p>\n\n\t</li>\n\n\t<li>\n\n\t<p>In the interest of hygiene, we may refuse returns where it&#39;s obvious that the item has been worn, washed, or soiled. Defective products need not be sent back to us unless confirmed by the Customer Experience Team. If you have received a defective product, send us images at connect@thesouledstore.com and we will get back to you. Once confirmed by the Customer Experience Team the refund will be provided either into your bank account or as TSS Money as per your convenience.</p>\n\n\t</li>\n\n\t<li>If you have to return anything from a combo pack, the whole pack will have to be returned. There will not be any partial returns accepted. If there is a manufacturing issue, or if you have any other queries regarding this, you can contact us on the number or email us at connect@thesouledstore.com.</li>\n\n\t<li>Gift cards/ vouchers are non-refundable.</li>\n\n\t<li>Gift wrapping charges will not be refunded if goods are returned. Also, we will not be able to gift wrap any replacements you have asked for.</li>\n\n\t<li>To maintain strict hygiene standards of our products, we do not accept returns on several product categories, including but not limited to masks, boxers, shorts, caps,sweat-activated t-shirts, and socks. The Souled Store may, at its discretion and without prior notice, change the products or categories to which this policy would apply.</li>\n\n</ul>"
+      },
+      {
+        "question": "How do I create a return request?",
+        "answer": "<p>To return your order, you will need to log in to your account and follow the steps:</p>\n\n\n\n<ul>\n\n\t<li>Go to &#39;Orders&#39;</li>\n\n\t<li>Click on the return button next to the product you want to return.</li>\n\n\t<li>Select the reason for return from the dropdown.</li>\n\n\t<li>Select the mode of return as reverse pick up or self shipping.</li>\n\n\t<li>In case your pin-code is serviceable for a reverse pick-up, kindly confirm the address and contact number.</li>\n\n\t<li>Click on the acknowledgment box and submit your return request.</li>\n\n\t<li>In case your pin-code is non-serviceable for the reverse pick-up facility, we request you to self-ship the product to us. We will credit 100 TSS Money to your account in place of the shipping costs.</li>\n\n</ul>"
+      },
+      {
+        "question": "I have created a return request. When will the product be picked up?",
+        "answer": "<p>Once we receive this request, someone from the courier partner&#39;s team will arrive at the address to pick up your product within 3 business days. Once your product has been picked up, your refund will be initiated in your preferred mode within 24-48 hours. Once initiated, it will take around 7 days to reflect in your account.</p>"
+      },
+      {
+        "question": "Where should I self-ship the returns?",
+        "answer": "<ul>\n\n\t<li><span style=\"font-size:11px\"><span style=\"font-family:Aptos,sans-serif\">In case your pin code is non-serviceable for a reverse pick-up, you&rsquo;ll have to courier the product(s) to the following address:&nbsp;</span></span><br />\n\n\t<span style=\"font-size:11px\"><span style=\"font-family:Aptos,sans-serif\">K-Square Logistics Park,</span></span><br />\n\n\t<span style=\"font-size:11px\"><span style=\"font-family:Aptos,sans-serif\">Prakhhyat Land Developers Private Ltd Warehouse,&nbsp;</span></span><br />\n\n\t<span style=\"font-size:11px\"><span style=\"font-family:Aptos,sans-serif\">Building No. 13A, Near Padgha Toll Naka,</span></span><br />\n\n\t<span style=\"font-size:11px\"><span style=\"font-family:Aptos,sans-serif\">On Mumbai -Nashik Highway,</span></span><br />\n\n\t<span style=\"font-size:11px\"><span style=\"font-family:Aptos,sans-serif\">Bhiwandi,&nbsp;Maharashtra &ndash; 4211011</span></span></li>\n\n\t<li><span style=\"font-size:11px\"><span style=\"font-family:Aptos,sans-serif\">When you send it, please ensure that the items are packed securely to avoid any loss or damage during transit. Remember, all items must be in unused condition with original tags attached and packaging intact.Here&rsquo;s a little perk: Once we receive the product(s) within 24 hours, we&rsquo;ll credit the entire amount of the self-ship courier charge to your TSS Money! Plus, you&rsquo;ll earn 100 TSS points for your next purchase as a thank-you for using the self-ship process.</span></span></li>\n\n\t<li><span style=\"font-size:11px\"><span style=\"font-family:Aptos,sans-serif\">PLEASE NOTE: We request that you do not use The Professional Couriers for self-return as they are not reliable and the package will not be accepted at the warehouse. Please make sure your courier costs do not exceed the amount stipulated above. We recommend using &lsquo;Speed Post&rsquo; as your courier service. Speed Post is a Government of India-owned entity and has the most widely distributed postal network in India.</span></span></li>\n\n</ul>"
+      },
+      {
+        "question": "My product has been picked up but I have not got my refund yet.",
+        "answer": "<p>If it has been 24-48 hours since the order has been picked by our courier partner and if the refund isn&#39;t reflected as TSS money, please email us at connect@thesouledstore.com and we will sort it out for you.</p>\n\n\n\n<p>&nbsp;</p>\n\n\n\n<p>&nbsp;</p>\n\n\n\n<p>&nbsp;</p>"
+      },
+      {
+        "question": "The product I want to return was bought on discount. Will I get refunded the full amount?",
+        "answer": "<ul>\n\n\t<li>No. You will only receive the exact amount paid for the product.</li>\n\n</ul>"
+      },
+      {
+        "question": "In case I return the products, will the COD/Shipping/Gifting charges be credited back?",
+        "answer": "<ul>\n\n\t<li>No. These are charges applicable each time an order is placed and are non-refundable.</li>\n\n</ul>"
+      },
+      {
+        "question": "Is there a convenience fee to get a refund?",
+        "answer": "<p>There is no Return Fee for Members.<br />\n\nFor Non Members,&nbsp;there is a charge of just Rs. 20/- per product applicable to receive refund either in the original source of payment, bank account&nbsp;or TSS money.&nbsp;</p>"
+      }
+    ]
+  },
+  {
+    "name": "EXCLUSIVE MEMBERSHIP",
+    "is_highlighted": true,
+    "items": [
+      {
+        "question": "Is the fee all inclusive?",
+        "answer": "<p>The annual/monthly introductory offer of Rs. 299/199 is excl. GST. The Souled Store may revise this annual/monthly fee at any time, without prior intimation. However, such a price change will not affect anyone who has already purchased the membership.</p>"
+      },
+      {
+        "question": "How long do these benefits last? Are there any benefts other than the ones mentioned?",
+        "answer": "<p>It depends on the plan you have purchased, you can check the validity under &quot;My Profile&quot; section under membership tab</p>"
+      },
+      {
+        "question": "What happens if I want to cancel my membership mid-way?",
+        "answer": "<p>The Exclusive membership is non-refundable and non-transferable. Your annual/monthly membership may be canceled by The Souled Store in case of misuse or for any other reason, at the sole discretion of The Souled Store. In the event of cancellation, your membership fee will be refunded on a pro-rata basis.</p>"
+      },
+      {
+        "question": "Can I club the Exclusive discount with other offers?",
+        "answer": "<p>Yes, you can club offers specifically available for the member.</p>"
+      },
+      {
+        "question": "What happens if I want to cancel my membership mid-way?",
+        "answer": "<p>The Exclusive membership is non-refundable and non-transferable. Your annual/ monthly membership may be cancelled by The Souled Store in case of misuse or for any other reason, at the sole discretion of The Souled Store. In the event of cancellation, your membership fee will be refunded on a pro-rata basis.</p>"
+      }
+    ]
+  },
+  {
+    "name": "MISCELLANEOUS",
+    "is_highlighted": false,
+    "items": [
+      {
+        "question": "Contest",
+        "answer": "<p>What are the standard terms and conditions applicable to contests run by The Souled Store?</p>\n\n\n\n<p><br />\n\nYou can find the standard terms and conditions for our contests here.Here is the link- https://www.thesouledstore.com/contest-terms-and-conditions</p>"
+      },
+      {
+        "question": "Sale price",
+        "answer": "<p>The product I want to return was bought at discount. Will I get refunded the full amount?</p>\n\n\n\n<p><br />\n\nNo. You will only receive the exact amount paid for the product.</p>"
+      },
+      {
+        "question": "Try the product",
+        "answer": "<p>There is no try-and-buy option available for the website/app purchases. However, to make sure you pick the right size, we have a size chart with measurements on our product pages. You can also visit any of our retail stores if they are present in your city. For any queries, please write to us at connect@thesouledstore.com.</p>"
+      },
+      {
+        "question": "Will I automatically receive marketing emails from you after registration?",
+        "answer": "<p>You will automatically get subscribed to our marketing emails and SMSs after registering with us. In case you do not want to receive these, you can click on the unsubscribe link in the email.</p>"
+      },
+      {
+        "question": "Are gift certificates refundable?",
+        "answer": "<p>Gift certificates are non-refundable.</p>"
+      },
+      {
+        "question": "No Refund Policy",
+        "answer": "<ul>\n\n\t<li>All purchases made during&nbsp;<strong>festival sales, promotional events, or pop-up stalls</strong>&nbsp;are strictly&nbsp;<strong>non-refundable</strong>.</li>\n\n\t<li>This policy applies to both&nbsp;<strong>online and offline purchases</strong>&nbsp;made during such events.</li>\n\n</ul>"
+      },
+      {
+        "question": "Exchange Policy (Case-by-Case Basis)",
+        "answer": "<ul>\n\n\t<li>Exchanges may be allowed&nbsp;<strong>only in exceptional cases</strong>&nbsp;and at the sole discretion of The Souled Store.</li>\n\n\t<li>Requests for exchange must be made within&nbsp;<strong>48 hours</strong>&nbsp;of purchase by contacting our customer support team.</li>\n\n\t<li>The product must be in&nbsp;<strong>unused, original condition</strong>, with&nbsp;<strong>tags intact and proof of purchase provided</strong>.</li>\n\n\t<li>If approved, exchanges will be subject to stock availability and may only be processed for&nbsp;<strong>size replacement or store credit</strong>, not a different product</li>\n\n</ul>"
+      },
+      {
+        "question": "&nbsp;Price Variations",
+        "answer": "<ul>\n\n\t<li>Prices during festival sales may differ from those on our website or retail stores due to exclusive promotions.&nbsp;<strong>No price adjustments</strong>&nbsp;will be made for differences in pricing across different sales channels.</li>\n\n</ul>"
+      }
+    ]
+  },
+  {
+    "name": "SALE TERMS & CONDITIONS",
+    "is_highlighted": false,
+    "items": [
+      {
+        "question": "Sale starts on 00:00 on 29th November and ends on 2nd&nbsp;December, 23:59",
+        "answer": ""
+      },
+      {
+        "question": "COD will not be applicable on certain pincodes*",
+        "answer": ""
+      },
+      {
+        "question": "Sale active both online and offline for the defined period",
+        "answer": ""
+      }
+    ]
+  }
+]

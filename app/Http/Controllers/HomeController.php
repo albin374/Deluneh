@@ -37,7 +37,10 @@ class HomeController extends Controller
     
     public function notify()
     {
-        $notifications = \App\Models\SiteNotification::where('is_active', true)->latest()->get();
+        $notifications = \App\Models\SiteNotification::with('category')
+            ->visibleNotifications()
+            ->latest()
+            ->get();
         return view('website.notify', compact('notifications'));
     }
     
@@ -107,12 +110,13 @@ class HomeController extends Controller
         if(isset($cart[$cartKey])) {
             $cart[$cartKey]['quantity'] += $request->quantity;
         } else {
+            $salePricing = $product->getSaleDisplayPricing();
             $cart[$cartKey] = [
                 "product_id" => $product->id,
                 "name" => $product->name,
                 "quantity" => $request->quantity,
-                "price" => $product->discount_price ?? $product->price,
-                "old_price" => $product->discount_price ? $product->price : $product->old_price,
+                "price" => round($salePricing['price']),
+                "old_price" => $salePricing['old_price'] ? round($salePricing['old_price']) : null,
                 "size" => $request->size,
                 "image" => $product->images && count($product->images) > 0 ? $product->images[0] : null,
                 "category" => $product->category ? $product->category->name : 'Uncategorized'
@@ -260,7 +264,19 @@ class HomeController extends Controller
 
     public function profile()
     {
-        return view('website.profile');
+        $session_id = session()->getId();
+        $orders = \App\Models\Order::with('items.product')
+            ->where(function($query) use ($session_id) {
+                if(auth()->check()) {
+                    $query->where('user_id', auth()->id());
+                } else {
+                    $query->where('session_id', $session_id);
+                }
+            })
+            ->orderBy('id', 'desc')
+            ->get();
+
+        return view('website.profile', compact('orders'));
     }
 
     public function savedAddress()
