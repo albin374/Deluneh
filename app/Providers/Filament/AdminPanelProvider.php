@@ -28,6 +28,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->darkMode(false)
             ->brandName(new \Illuminate\Support\HtmlString('<div style="display: flex; align-items: center;"><span class="logo-font">DE LUNEH</span></div>'))
             ->colors([
                 'primary' => Color::Red,
