@@ -28,11 +28,87 @@ class HomeController extends Controller
         return view('website.home', compact('homeSections', 'categories', 'banners'));
     }
     
-    public function product()
+    private function buildProductSearchQuery(string $term)
     {
-        $products = \App\Models\Product::where('is_active', true)->get();
+        $like = '%' . $term . '%';
+
+        return \App\Models\Product::with('category')
+            ->where('is_active', true)
+            ->where(function ($query) use ($like) {
+                $query->where('name', 'like', $like)
+                    ->orWhere('description', 'like', $like)
+                    ->orWhere('color', 'like', $like)
+                    ->orWhereHas('category', function ($catQuery) use ($like) {
+                        $catQuery->where('name', 'like', $like);
+                    });
+            });
+    }
+
+    public function product(Request $request)
+    {
+        $searchQuery = trim((string) $request->query('q', ''));
+
+        $products = $searchQuery !== ''
+            ? $this->buildProductSearchQuery($searchQuery)->get()
+            : \App\Models\Product::where('is_active', true)->get();
+
         $categories = \App\Models\Category::where('is_active', true)->whereNull('parent_id')->get();
-        return view('website.product', compact('products', 'categories'));
+        return view('website.product', compact('products', 'categories', 'searchQuery'));
+    }
+
+    public function searchSuggestions(Request $request)
+    {
+        $q = trim((string) $request->query('q', ''));
+        if (mb_strlen($q) < 1) {
+            return response()->json([
+                'products' => [],
+                'categories' => [],
+                'all_results_url' => route(\App\Constants\RouteNames::PRODUCT_INDEX),
+            ]);
+        }
+
+        $fallbackImage = 'https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1712574694_1119733.jpg?w=300&dpr=1';
+
+        $products = $this->buildProductSearchQuery($q)
+            ->limit(6)
+            ->get()
+            ->map(function ($product) use ($fallbackImage) {
+                $salePricing = $product->getSaleDisplayPricing();
+                $image = !empty($product->images) && isset($product->images[0])
+                    ? asset('storage/' . $product->images[0])
+                    : $fallbackImage;
+
+                return [
+                    'name' => $product->name,
+                    'url' => route(\App\Constants\RouteNames::SINGLE_PRODUCT_INDEX, ['slug' => $product->slug]),
+                    'category' => $product->category?->name,
+                    'price' => round($salePricing['price']),
+                    'image' => $image,
+                ];
+            })
+            ->values();
+
+        $like = '%' . $q . '%';
+        $categories = \App\Models\Category::where('is_active', true)
+            ->where(function ($query) use ($like) {
+                $query->where('name', 'like', $like)
+                    ->orWhere('slug', 'like', $like);
+            })
+            ->limit(4)
+            ->get()
+            ->map(function ($category) {
+                return [
+                    'name' => $category->name,
+                    'url' => url($category->slug),
+                ];
+            })
+            ->values();
+
+        return response()->json([
+            'products' => $products,
+            'categories' => $categories,
+            'all_results_url' => route(\App\Constants\RouteNames::PRODUCT_INDEX, ['q' => $q]),
+        ]);
     }
     
     public function notify()

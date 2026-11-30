@@ -472,5 +472,266 @@ if(el){
   </div>
 </div>
 
+<style>
+  .global-search-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    color: #222;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+    z-index: 99999;
+    max-height: 420px;
+    overflow-y: auto;
+    display: none;
+    text-align: left;
+  }
+  .global-search-dropdown.show {
+    display: block;
+  }
+  .global-search-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #6b7280;
+    padding: 10px 14px 4px;
+  }
+  .global-search-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px 14px 10px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .global-search-cat-chip {
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #111827;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .global-search-cat-chip:hover {
+    background: #e5e7eb;
+    color: #000;
+  }
+  .global-search-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    text-decoration: none;
+    color: #111827;
+    border-bottom: 1px solid #f9fafb;
+    transition: background 0.15s;
+  }
+  .global-search-item:hover {
+    background: #f9fafb;
+    color: #000;
+  }
+  .global-search-item img {
+    width: 42px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: #f3f4f6;
+  }
+  .global-search-item-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .global-search-item-name {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .global-search-item-meta {
+    font-size: 11px;
+    color: #6b7280;
+  }
+  .global-search-item-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    flex-shrink: 0;
+  }
+  .global-search-footer {
+    display: block;
+    text-align: center;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #e02b2b;
+    text-decoration: none;
+    background: #fafafa;
+    border-top: 1px solid #f3f4f6;
+  }
+  .global-search-footer:hover {
+    background: #f3f4f6;
+    color: #b91c1c;
+  }
+  .global-search-empty {
+    padding: 16px 14px;
+    font-size: 13px;
+    color: #6b7280;
+    text-align: center;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const productIndexUrl = @json(route(\App\Constants\RouteNames::PRODUCT_INDEX));
+    const suggestionsUrl = @json(route('search.suggestions'));
+    const searchInputs = document.querySelectorAll('.global-search-input');
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function navigateToSearch(term) {
+      const q = term.trim();
+      window.location.href = q ? `${productIndexUrl}?q=${encodeURIComponent(q)}` : productIndexUrl;
+    }
+
+    function closeAllDropdowns() {
+      document.querySelectorAll('.global-search-dropdown.show').forEach(function (el) {
+        el.classList.remove('show');
+      });
+    }
+
+    searchInputs.forEach(function (input) {
+      const container = input.closest('.search-box') || input.closest('.search') || input.parentElement;
+      if (!container) return;
+
+      if (getComputedStyle(container).position === 'static') {
+        container.style.position = 'relative';
+      }
+
+      const dropdown = document.createElement('div');
+      dropdown.className = 'global-search-dropdown';
+      container.appendChild(dropdown);
+
+      let debounceTimer = null;
+      let activeController = null;
+
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          closeAllDropdowns();
+          navigateToSearch(input.value);
+        } else if (e.key === 'Escape') {
+          closeAllDropdowns();
+        }
+      });
+
+      const iconBtn = container.querySelector('.icon-search_i');
+      if (iconBtn) {
+        iconBtn.addEventListener('click', function () {
+          closeAllDropdowns();
+          navigateToSearch(input.value);
+        });
+        iconBtn.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            closeAllDropdowns();
+            navigateToSearch(input.value);
+          }
+        });
+      }
+
+      input.addEventListener('input', function () {
+        const q = input.value.trim();
+        clearTimeout(debounceTimer);
+
+        if (q.length < 2) {
+          dropdown.classList.remove('show');
+          dropdown.innerHTML = '';
+          return;
+        }
+
+        debounceTimer = setTimeout(function () {
+          if (activeController) {
+            activeController.abort();
+          }
+          activeController = new AbortController();
+
+          fetch(`${suggestionsUrl}?q=${encodeURIComponent(q)}`, { signal: activeController.signal })
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+              const categories = Array.isArray(data.categories) ? data.categories : [];
+              const products = Array.isArray(data.products) ? data.products : [];
+              let html = '';
+
+              if (categories.length > 0) {
+                html += '<div class="global-search-section-title">Categories</div>';
+                html += '<div class="global-search-categories">';
+                categories.forEach(function (cat) {
+                  html += `<a href="${escapeHtml(cat.url)}" class="global-search-cat-chip">${escapeHtml(cat.name)}</a>`;
+                });
+                html += '</div>';
+              }
+
+              if (products.length > 0) {
+                html += '<div class="global-search-section-title">Products</div>';
+                products.forEach(function (prod) {
+                  html += `
+                    <a href="${escapeHtml(prod.url)}" class="global-search-item">
+                      <img src="${escapeHtml(prod.image)}" alt="${escapeHtml(prod.name)}">
+                      <div class="global-search-item-info">
+                        <div class="global-search-item-name">${escapeHtml(prod.name)}</div>
+                        ${prod.category ? `<div class="global-search-item-meta">${escapeHtml(prod.category)}</div>` : ''}
+                      </div>
+                      <div class="global-search-item-price">&#8377;${escapeHtml(prod.price)}</div>
+                    </a>
+                  `;
+                });
+              }
+
+              if (!categories.length && !products.length) {
+                html += `<div class="global-search-empty">No products found for "${escapeHtml(q)}"</div>`;
+              } else {
+                html += `<a href="${escapeHtml(data.all_results_url)}" class="global-search-footer">View all results for "${escapeHtml(q)}"</a>`;
+              }
+
+              dropdown.innerHTML = html;
+              dropdown.classList.add('show');
+            })
+            .catch(function (err) {
+              if (err.name !== 'AbortError') {
+                dropdown.classList.remove('show');
+              }
+            });
+        }, 250);
+      });
+
+      input.addEventListener('focus', function () {
+        if (dropdown.innerHTML.trim() !== '' && input.value.trim().length >= 2) {
+          dropdown.classList.add('show');
+        }
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.search-box') && !e.target.closest('.search')) {
+        closeAllDropdowns();
+      }
+    });
+  });
+</script>
+
 </body>
 </html>

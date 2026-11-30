@@ -100,7 +100,7 @@
                                 </defs>
                             </svg>
                         </span>
-                        <input type="text" class="w-full focus-visible:outline-none search-box-mobile" placeholder='Search for your next look..'>
+                        <input type="text" class="w-full focus-visible:outline-none search-box-mobile global-search-input" placeholder='Search for your next look..' value="{{ request('q') }}" autocomplete="off">
                     </div>
                 </div>
             </div>

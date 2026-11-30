@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 Route::get('/welcome', function () {return view('welcome');});
 Route::get('/', [HomeController::class, 'index'])->name(RouteNames::HOME_INDEX);
 Route::get('/product', [HomeController::class, 'product'])->name(RouteNames::PRODUCT_INDEX);
+Route::get('/search-suggestions', [HomeController::class, 'searchSuggestions'])->name('search.suggestions');
 Route::get('/notify', [HomeController::class, 'notify'])->name('notify');
 Route::get('/single-product/{slug?}', [HomeController::class, 'single_product'])->name(RouteNames::SINGLE_PRODUCT_INDEX);
 Route::get('/cart', [HomeController::class, 'cart'])->name(RouteNames::CART);

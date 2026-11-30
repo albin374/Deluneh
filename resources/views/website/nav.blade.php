@@ -1434,9 +1434,10 @@
                     <div class="d-flex align-items-center flex-grow-1 justify-content-end gap-3" id="product-shadow">
                         <div class="nav-search">
                             <div class="search-box">
-                                <input type="text" class="form-control"
-                                    placeholder="Search to find your desired products" id="search">
-                                <span class="icon-search_i"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                <input type="text" class="form-control global-search-input"
+                                    placeholder="Search to find your desired products" id="search"
+                                    value="{{ request('q') }}" autocomplete="off">
+                                <span class="icon-search_i" role="button" tabindex="0" style="cursor: pointer;"><i class="fa-solid fa-magnifying-glass"></i></span>
                                 <span class="icon-voice_i"><i class="fa-solid fa-microphone"></i></span>
                             </div>
                         </div>
@@ -1549,8 +1550,8 @@
 
                         <div class="nav-search">
                             <div class="search-box">
-                                <input type="text" class="form-control" placeholder="Search">
-                                <span class="icon-search_i"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                <input type="text" class="form-control global-search-input" placeholder="Search" value="{{ request('q') }}" autocomplete="off">
+                                <span class="icon-search_i" role="button" tabindex="0" style="cursor: pointer;"><i class="fa-solid fa-magnifying-glass"></i></span>
                             </div>
                         </div>
 
@@ -1652,15 +1653,15 @@
 
                         <div class="nav-search">
                             <div class="search-box">
-                                <input type="text" class="form-control" placeholder="Search">
-                                <span class="icon-search_i"><i class="fa-solid fa-magnifying-glass"></i></span>
+                                <input type="text" class="form-control global-search-input" placeholder="Search" value="{{ request('q') }}" autocomplete="off">
+                                <span class="icon-search_i" role="button" tabindex="0" style="cursor: pointer;"><i class="fa-solid fa-magnifying-glass"></i></span>
                             </div>
                         </div>
 
                         <div class="right-side-nav d-flex">
                             <div class="nav-profile-cart d-flex align-items-center">
                                 <div class="profile-cart-icon profile-section-container">
-                                    <a href="#">
+                                    <a href="{{ route(\App\Constants\RouteNames::PRODUCT_INDEX) }}">
                                         <img src="/images/search.webp" width="19" alt="">
                                     </a>
                                 </div>

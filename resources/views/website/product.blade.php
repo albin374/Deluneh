@@ -319,13 +319,20 @@ body {
                             <li class="breadcrumb-item"><a href="{{ url('/') }}">Home</a></li>
                             @if(isset($category))
                                 <li class="breadcrumb-item active" aria-current="page">{{ $category->name }}</li>
+                            @elseif(!empty($searchQuery))
+                                <li class="breadcrumb-item active" aria-current="page">Search: "{{ $searchQuery }}"</li>
                             @else
                                 <li class="breadcrumb-item active" aria-current="page">Products</li>
                             @endif
                           </ol>
                         </nav>
                         <p style="font-size:15px;">
-                            {{ isset($category) ? $category->name : 'Products' }} - <span id="product-count-display">{{ isset($products) ? $products->count() : 0 }}</span> items
+                            @if(!empty($searchQuery))
+                                Search results for "{{ $searchQuery }}"
+                            @else
+                                {{ isset($category) ? $category->name : 'Products' }}
+                            @endif
+                            - <span id="product-count-display">{{ isset($products) ? $products->count() : 0 }}</span> items
                         </p>
                         </div>
                             <!--<p>Showing <strong>50 of 2283</strong></p>-->
